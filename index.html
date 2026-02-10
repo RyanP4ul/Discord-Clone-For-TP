@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Discord | Your Place to Talk and Hang Out</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              blurple: "#5865F2",
+              "blurple-dark": "#4752C4",
+              "discord-dark": "#23272A",
+              "discord-darker": "#1E2124",
+              "discord-not-quite-black": "#2C2F33",
+              "discord-gray": "#36393F",
+              "discord-light": "#99AAB5",
+              "brand-green": "#57F287",
+              "brand-yellow": "#FEE75C",
+              "brand-fuchsia": "#EB459E",
+              "brand-red": "#ED4245",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap");
+      * {
+        font-family: "Outfit", sans-serif;
+      }
+      .hero-bg {
+        background: linear-gradient(
+          135deg,
+          #404eed 0%,
+          #5865f2 50%,
+          #7289da 100%
+        );
+      }
+      .cloud-shape {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        overflow: hidden;
+        line-height: 0;
+      }
+      .cloud-shape svg {
+        position: relative;
+        display: block;
+        width: calc(100% + 1.3px);
+        height: 120px;
+      }
+      .feature-gradient {
+        background: linear-gradient(180deg, #f6f6f6 0%, #ffffff 100%);
+      }
+      .sparkle {
+        animation: sparkle 2s ease-in-out infinite;
+      }
+      @keyframes sparkle {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(1.2);
+        }
+      }
+      .float-anim {
+        animation: float 6s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-white text-discord-dark">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50">
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between"
+      >
+        <div class="flex items-center space-x-8">
+          <a href="index.html" class="flex items-center space-x-2">
+            <svg width="124" height="34" viewBox="0 0 124 34" fill="white">
+              <path
+                d="M26.0015 6.9529C24.0021 6.03845 21.8787 5.37198 19.6623 5C19.3833 5.48048 19.0733 6.13144 18.8563 6.64292C16.4989 6.30193 14.1585 6.30193 11.8523 6.64292C11.6## 6.13144 11.3202 5.48048 11.0382 5C8.81978 5.37198 6.69447 6.04149 4.69509 6.95765C0.675335 12.6498 -0.413521 18.1976 0.130528 23.6684C2.79795 25.6355 5.38289 26.8384 7.92573 27.6389C8.54618 26.8169 9.10002 25.9456 9.57725 25.032C8.68018 24.6934 7.82082 24.2819 7.00638 23.8067C7.21123 23.6596 7.41124 23.5058 7.60424 23.3482C12.4621 25.5798 17.7758 25.5798 22.5765 23.3482C22.7718 23.5081 22.9718 23.6619 23.1742 23.8067C22.3574 24.2843 21.4956 24.6958 20.5961 25.0344C21.0758 25.9479 21.627 26.8193 22.2499 27.6413C24.7951 26.8407 27.3825 25.6378 30.0523 23.6684C30.6832 17.2896 28.9811 11.7963 26.0015 6.9529ZM10.0214 20.1161C8.55062 20.1161 7.33235 18.803 7.33235 17.2013C7.33235 15.5996 8.52155 14.2839 10.0214 14.2839C11.5214 14.2839 12.7397 15.597 12.7105 17.2013C12. 7131 18.803 11.5214 20.1161 10.0214 20.1161ZM20.1616 20.1161C18.6908 20.1161 17.4725 18.803 17.4725 17.2013C17.4725 15.5996 18.6617 14.2839 20.1616 14.2839C21.6615 14.2839 22.8799 15.597 22.8507 17.2013C22.8507 18.803 21.6639 20.1161 20.1616 20.1161Z"
+              />
+              <path
+                d="M42.564 24.7496H46.7428L46.7428 17.8056L53.4689 24.7496H58.7308L51.1999 16.8389L58.1572 9.57056H53.0834L46.7428 16.0317V9.57056H42.564V24.7496Z"
+              />
+              <path
+                d="M62.5765 24.7496H66.5765V9.57056H62.5765V24.7496ZM64.5765 8.10756C65.7765 8.10756 66.7765 7.10756 66.7765 5.90756C66.7765 4.70756 65.7765 3.70756 64.5765 3.70756C63.3765 3.70756 62.3765 4.70756 62.3765 5.90756C62.3765 7.10756 63.3765 8.10756 64.5765 8.10756Z"
+              />
+            </svg>
+            <span class="text-white text-xl font-bold tracking-tight"
+              >Discord</span
+            >
+          </a>
+          <div class="hidden lg:flex items-center space-x-6">
+            <a
+              href="download.html"
+              class="text-white hover:underline font-medium text-sm"
+              >Download</a
+            >
+            <a
+              href="nitro.html"
+              class="text-white hover:underline font-medium text-sm"
+              >Nitro</a
+            >
+            <a href="#" class="text-white hover:underline font-medium text-sm"
+              >Discover</a
+            >
+            <a
+              href="quests.html"
+              class="text-white hover:underline font-medium text-sm"
+              >Quests</a
+            >
+            <a href="#" class="text-white hover:underline font-medium text-sm"
+              >Safety</a
+            >
+            <a
+              href="careers.html"
+              class="text-white hover:underline font-medium text-sm"
+              >Careers</a
+            >
+          </div>
+        </div>
+        <div class="flex items-center space-x-4">
+          <a
+            href="#"
+            class="border border-white text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/10 transition"
+            >Open Discord</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg relative overflow-hidden">
+      <div
+        class="max-w-7xl mx-auto px-6 pt-32 pb-40 lg:pt-40 lg:pb-56 text-center relative z-10"
+      >
+        <h1
+          class="text-white text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6"
+        >
+          GROUP CHAT<br />THAT'S ALL FUN<br />& GAMES
+        </h1>
+        <p
+          class="text-white/90 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
+        >
+          Discord is great for playing games and chilling with friends, or even
+          building a worldwide community. Customize your own space to talk,
+          play, and hang out.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="download.html"
+            class="bg-white text-discord-dark px-8 py-4 rounded-full font-semibold text-lg hover:shadow-2xl transition hover:text-blurple"
+          >
+            <span class="flex items-center justify-center gap-2">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+              </svg>
+              Download for Windows
+            </span>
+          </a>
+          <a
+            href="#"
+            class="bg-discord-dark text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-discord-not-quite-black transition"
+          >
+            Open Discord in your browser
+          </a>
+        </div>
+      </div>
+
+      <!-- Characters/illustrations -->
+      <div class="absolute bottom-0 left-0 w-full">
+        <div class="relative max-w-7xl mx-auto">
+          <div class="absolute bottom-0 left-4 lg:left-20 float-anim">
+            <div
+              class="w-32 h-40 md:w-48 md:h-56 lg:w-64 lg:h-72 bg-white/10 rounded-3xl backdrop-blur-sm flex items-center justify-center"
+            >
+              <span class="text-6xl md:text-7xl lg:text-8xl">🎮</span>
+            </div>
+          </div>
+          <div
+            class="absolute bottom-0 right-4 lg:right-20 float-anim"
+            style="animation-delay: -3s"
+          >
+            <div
+              class="w-32 h-36 md:w-48 md:h-52 lg:w-64 lg:h-68 bg-white/10 rounded-3xl backdrop-blur-sm flex items-center justify-center"
+            >
+              <span class="text-6xl md:text-7xl lg:text-8xl">🎵</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cloud-shape">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" fill="white">
+          <path
+            d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6.1,68.32-15.16,97.6-25.68V0Z"
+            opacity=".25"
+          ></path>
+          <path
+            d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z"
+            opacity=".5"
+          ></path>
+          <path
+            d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"
+          ></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Feature 1: Invite-Only -->
+    <section class="py-20 lg:py-32 bg-white">
+      <div
+        class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-12 lg:gap-20"
+      >
+        <div class="lg:w-1/2">
+          <div class="bg-gray-100 rounded-2xl p-6 shadow-lg">
+            <div class="bg-discord-gray rounded-xl p-4 text-white">
+              <div class="flex items-center gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-full bg-blurple flex items-center justify-center text-lg"
+                >
+                  🏠
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm">Study Group</h4>
+                  <p class="text-xs text-gray-400">5 Online</p>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div
+                  class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white/10 cursor-pointer"
+                >
+                  <span class="text-gray-400 text-lg">#</span>
+                  <span class="text-sm text-gray-300">general</span>
+                </div>
+                <div
+                  class="flex items-center gap-2 px-2 py-1.5 rounded bg-white/10"
+                >
+                  <span class="text-white text-lg">#</span>
+                  <span class="text-sm text-white font-medium">study-tips</span>
+                </div>
+                <div
+                  class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white/10 cursor-pointer"
+                >
+                  <span class="text-gray-400 text-lg">#</span>
+                  <span class="text-sm text-gray-300">memes</span>
+                </div>
+                <div
+                  class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-white/10 cursor-pointer"
+                >
+                  <svg
+                    class="w-5 h-5 text-gray-400"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="text-sm text-gray-300">voice-chat</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:w-1/2">
+          <h2
+            class="text-3xl md:text-5xl font-extrabold mb-6 text-discord-dark"
+          >
+            Create an invite-only place where you belong
+          </h2>
+          <p class="text-lg text-gray-600 leading-relaxed">
+            Discord servers are organized into topic-based channels where you
+            can collaborate, share, and just talk about your day without
+            clogging up a group chat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 2: Voice -->
+    <section class="py-20 lg:py-32 bg-gray-50">
+      <div
+        class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-20"
+      >
+        <div class="lg:w-1/2">
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <div class="bg-discord-gray rounded-xl p-4 text-white">
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="font-bold text-sm text-green-400">
+                  🔊 Voice Connected
+                </h4>
+                <div class="flex gap-2">
+                  <div
+                    class="w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center"
+                  >
+                    <svg
+                      class="w-4 h-4 text-white"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"
+                      />
+                    </svg>
+                  </div>
+                  <div
+                    class="w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center"
+                  >
+                    <svg
+                      class="w-4 h-4 text-white"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.39 3 3 3s3-1.39 3-3-1.39-3-3-3z"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-8 h-8 rounded-full bg-brand-green flex items-center justify-center text-sm ring-2 ring-green-400"
+                  >
+                    😊
+                  </div>
+                  <span class="text-sm font-medium">Sarah</span>
+                  <div class="ml-auto flex gap-1">
+                    <div
+                      class="w-1 h-3 bg-green-400 rounded-full animate-pulse"
+                    ></div>
+                    <div
+                      class="w-1 h-4 bg-green-400 rounded-full animate-pulse"
+                      style="animation-delay: 0.1s"
+                    ></div>
+                    <div
+                      class="w-1 h-2 bg-green-400 rounded-full animate-pulse"
+                      style="animation-delay: 0.2s"
+                    ></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-8 h-8 rounded-full bg-brand-fuchsia flex items-center justify-center text-sm"
+                  >
+                    🎮
+                  </div>
+                  <span class="text-sm font-medium">Alex</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-8 h-8 rounded-full bg-brand-yellow flex items-center justify-center text-sm"
+                  >
+                    ⭐
+                  </div>
+                  <span class="text-sm font-medium">Jordan</span>
+                  <div class="ml-auto flex gap-1">
+                    <div
+                      class="w-1 h-2 bg-green-400 rounded-full animate-pulse"
+                      style="animation-delay: 0.3s"
+                    ></div>
+                    <div
+                      class="w-1 h-3 bg-green-400 rounded-full animate-pulse"
+                      style="animation-delay: 0.1s"
+                    ></div>
+                    <div
+                      class="w-1 h-4 bg-green-400 rounded-full animate-pulse"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:w-1/2">
+          <h2
+            class="text-3xl md:text-5xl font-extrabold mb-6 text-discord-dark"
+          >
+            Where hanging out is easy
+          </h2>
+          <p class="text-lg text-gray-600 leading-relaxed">
+            Grab a seat in a voice channel when you're free. Friends in your
+            server can see you're around and instantly pop in to talk without
+            having to call.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 3: Moderation -->
+    <section class="py-20 lg:py-32 bg-white">
+      <div
+        class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-12 lg:gap-20"
+      >
+        <div class="lg:w-1/2">
+          <div class="bg-gray-100 rounded-2xl p-6 shadow-lg">
+            <div class="grid grid-cols-3 gap-3">
+              <div
+                class="bg-blurple rounded-xl p-4 flex flex-col items-center justify-center text-center"
+              >
+                <span class="text-3xl mb-2">🛡️</span>
+                <span class="text-white text-xs font-medium">AutoMod</span>
+              </div>
+              <div
+                class="bg-brand-green rounded-xl p-4 flex flex-col items-center justify-center text-center"
+              >
+                <span class="text-3xl mb-2">✅</span>
+                <span class="text-white text-xs font-medium">Verification</span>
+              </div>
+              <div
+                class="bg-brand-fuchsia rounded-xl p-4 flex flex-col items-center justify-center text-center"
+              >
+                <span class="text-3xl mb-2">👥</span>
+                <span class="text-white text-xs font-medium">Roles</span>
+              </div>
+              <div
+                class="bg-brand-yellow rounded-xl p-4 flex flex-col items-center justify-center text-center"
+              >
+                <span class="text-3xl mb-2">📋</span>
+                <span class="text-discord-dark text-xs font-medium"
+                  >Audit Log</span
+                >
+              </div>
+              <div
+                class="bg-brand-red rounded-xl p-4 flex flex-col items-center justify-center text-center"
+              >
+                <span class="text-3xl mb-2">🚫</span>
+                <span class="text-white text-xs font-medium">Ban</span>
+              </div>
+              <div
+                class="bg-discord-dark rounded-xl p-4 flex flex-col items-center justify-center text-center"
+              >
+                <span class="text-3xl mb-2">⚙️</span>
+                <span class="text-white text-xs font-medium">Settings</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:w-1/2">
+          <h2
+            class="text-3xl md:text-5xl font-extrabold mb-6 text-discord-dark"
+          >
+            From few to a fandom
+          </h2>
+          <p class="text-lg text-gray-600 leading-relaxed">
+            Get any community running with moderation tools and custom member
+            access. Give members special powers, set up private channels, and
+            more.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reliable Tech Section -->
+    <section class="py-20 lg:py-32 bg-gray-50">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <h2
+          class="text-3xl md:text-5xl font-extrabold mb-6 text-discord-dark uppercase"
+        >
+          Reliable tech for staying close
+        </h2>
+        <p class="text-lg text-gray-600 leading-relaxed mb-10">
+          Low-latency voice and video feels like you're in the same room. Wave
+          hello over video, watch friends stream their games, or gather up and
+          have a drawing session with screen share.
+        </p>
+        <div class="bg-discord-gray rounded-2xl p-6 shadow-xl">
+          <div
+            class="aspect-video bg-discord-darker rounded-xl flex items-center justify-center relative overflow-hidden"
+          >
+            <div class="grid grid-cols-3 gap-3 p-4 w-full h-full">
+              <div
+                class="bg-gradient-to-br from-blurple to-brand-fuchsia rounded-lg flex items-center justify-center"
+              >
+                <span class="text-4xl">😄</span>
+              </div>
+              <div
+                class="bg-gradient-to-br from-brand-green to-blurple rounded-lg flex items-center justify-center"
+              >
+                <span class="text-4xl">🎮</span>
+              </div>
+              <div
+                class="bg-gradient-to-br from-brand-yellow to-brand-red rounded-lg flex items-center justify-center"
+              >
+                <span class="text-4xl">🎵</span>
+              </div>
+              <div
+                class="col-span-2 bg-gradient-to-br from-discord-not-quite-black to-discord-gray rounded-lg flex items-center justify-center"
+              >
+                <div class="text-center">
+                  <span class="text-5xl">🖥️</span>
+                  <p class="text-white text-xs mt-2 font-medium">
+                    Screen Share
+                  </p>
+                </div>
+              </div>
+              <div
+                class="bg-gradient-to-br from-brand-fuchsia to-brand-red rounded-lg flex items-center justify-center"
+              >
+                <span class="text-4xl">🎨</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 lg:py-32 bg-gray-50">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <div class="mb-6">
+          <span class="text-8xl sparkle">✨</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-extrabold mb-6 text-discord-dark">
+          Ready to start your journey?
+        </h2>
+        <a
+          href="download.html"
+          class="inline-block bg-blurple text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-blurple-dark transition hover:shadow-2xl"
+        >
+          <span class="flex items-center gap-2">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+            </svg>
+            Download for Windows
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-discord-dark text-white pt-16 pb-8">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
+          <div class="col-span-2 md:col-span-1">
+            <h3 class="text-blurple font-extrabold text-2xl mb-4 uppercase">
+              Imagine a place
+            </h3>
+            <div class="flex gap-4 mt-4">
+              <a href="#" class="text-white hover:text-blurple transition">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"
+                  />
+                </svg>
+              </a>
+              <a href="#" class="text-white hover:text-blurple transition">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"
+                  />
+                </svg>
+              </a>
+              <a href="#" class="text-white hover:text-blurple transition">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4
+              class="text-blurple font-semibold text-sm mb-4 uppercase tracking-wide"
+            >
+              Product
+            </h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="download.html"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Download</a
+                >
+              </li>
+              <li>
+                <a
+                  href="nitro.html"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Nitro</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Status</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >App Directory</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              class="text-blurple font-semibold text-sm mb-4 uppercase tracking-wide"
+            >
+              Company
+            </h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="careers.html"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Careers</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Branding</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Newsroom</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              class="text-blurple font-semibold text-sm mb-4 uppercase tracking-wide"
+            >
+              Resources
+            </h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >College</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Support</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Safety</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Blog</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Feedback</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              class="text-blurple font-semibold text-sm mb-4 uppercase tracking-wide"
+            >
+              Policies
+            </h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Terms</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Privacy</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Cookie Settings</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Guidelines</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-white/70 hover:text-white hover:underline text-sm"
+                  >Licenses</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between"
+        >
+          <div class="flex items-center space-x-2 mb-4 md:mb-0">
+            <svg width="30" height="24" viewBox="0 0 30 24" fill="white">
+              <path
+                d="M26.0015 6.9529C24.0021 6.03845 21.8787 5.37198 19.6623 5C19.3833 5.48048 19.0733 6.13144 18.8563 6.64292C16.4989 6.30193 14.1585 6.30193 11.8523 6.64292C11.6353 6.13144 11.3202 5.48048 11.0382 5C8.81978 5.37198 6.69447 6.04149 4.69509 6.95765C0.675335 12.6498 -0.413521 18.1976 0.130528 23.6684C2.79795 25.6355 5.38289 26.8384 7.92573 27.6389C8.54618 26.8169 9.10002 25.9456 9.57725 25.032C8.68018 24.6934 7.82082 24.2819 7.00638 23.8067C7.21123 23.6596 7.41124 23.5058 7.60424 23.3482C12.4621 25.5798 17.7758 25.5798 22.5765 23.3482C22.7718 23.5081 22.9718 23.6619 23.1742 23.8067C22.3574 24.2843 21.4956 24.6958 20.5961 25.0344C21.0758 25.9479 21.627 26.8193 22.2499 27.6413C24.7951 26.8407 27.3825 25.6378 30.0523 23.6684C30.6832 17.2896 28.9811 11.7963 26.0015 6.9529Z"
+              />
+            </svg>
+            <span class="text-white font-bold">Discord</span>
+          </div>
+          <a
+            href="#"
+            class="bg-blurple text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-blurple-dark transition"
+            >Sign up</a
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
